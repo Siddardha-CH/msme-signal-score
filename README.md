@@ -68,8 +68,17 @@ CREATE DATABASE msme_db;
 
 ### 2. Backend
 
+The backend reads its secrets from environment variables, so none are stored in the repo:
+
+| Variable | Needed | What it is |
+|---|---|---|
+| `JWT_SECRET` | Yes | Key that signs login tokens. Use a random string of at least 32 characters. |
+| `DB_PASSWORD` | No | PostgreSQL password. Defaults to `postgres`. |
+
 ```bash
 cd backend-spring
+export JWT_SECRET=$(openssl rand -base64 48)
+export DB_PASSWORD=your-postgres-password
 mvn spring-boot:run
 # API at http://localhost:8080
 ```
